@@ -1,0 +1,326 @@
+customer_id,name,email,age,salary,signup_date,city,status
+1,  alice smith,bad-email,29,,15/02/2024,CHENNAI,ACTIVE 
+2,Eve Black,,150,50820.22,2024-01-15,,inactive
+3,dave brown,a@x.com,150,35521.85,not a date,Delhi,inactive
+4,Carol  White,E@Q.COM ,31,60354.67,2024-01-15,,Active
+5,Carol  White,c@z,-4,46554.99,15/02/2024,Chennai,Active
+6,,a@x.com,,9900000.0,2024-01-15,,inactive
+7,  alice smith,bad-email,37,42372.23,2024-01-15,mumbai,active
+8,Eve Black,c@z,,46111.45,,,Active
+9,BOB JONES ,bad-email,55,55851.01,2024-01-15,CHENNAI,inactive
+10,  alice smith,a@x.com,-4,50296.8,2024-01-15,,Inactive
+11,dave brown,d@w.io,-4,54957.96,,mumbai,ACTIVE 
+12,,d@w.io,n/a,55257.3,15/02/2024,Chennai,Active
+13,Eve Black,a@x.com,150,63885.95,03-04-2024,CHENNAI,ACTIVE 
+14,Eve Black,b@y.org,37,48914.92,2024-01-15,Chennai,inactive
+15,Eve Black,b@y.org,29,38708.28,2024-01-15,,ACTIVE 
+16,Eve Black,d@w.io,29,61605.0,2024-01-15,CHENNAI,active
+17,dave brown,,42,49016.61,03-04-2024,chennai ,ACTIVE 
+18,  alice smith,,42,,not a date,Mumbai,ACTIVE 
+19,,E@Q.COM ,25,55450.39,2024-03-30,CHENNAI,inactive
+20,Carol  White,,31,50819.76,15/02/2024,Chennai,Inactive
+21,dave brown,bad-email,n/a,55138.98,2024-01-15,Delhi,Inactive
+22,Carol  White,a@x.com,n/a,69559.11,not a date,Delhi,inactive
+23,BOB JONES ,d@w.io,31,70692.82,15/02/2024,Delhi,Active
+24,,E@Q.COM ,n/a,52624.43,not a date,mumbai,ACTIVE 
+25,Eve Black,E@Q.COM ,29,53441.72,03-04-2024,CHENNAI,active
+26,dave brown,b@y.org,42,61686.16,,Mumbai,Inactive
+27,Carol  White,b@y.org,37,44389.05,2024-03-30,Mumbai,Inactive
+28,Eve Black,a@x.com,37,54997.63,2024-01-15,chennai ,Inactive
+29,dave brown,a@x.com,,51767.23,15/02/2024,Chennai,Active
+30,Carol  White,c@z,37,54825.17,,chennai ,Active
+31,Carol  White,c@z,150,44499.68,not a date,Mumbai,Inactive
+32,BOB JONES ,bad-email,37,37693.89,not a date,chennai ,ACTIVE 
+33,  alice smith,bad-email,n/a,33343.15,2024-03-30,Chennai,inactive
+34,dave brown,,37,41943.54,2024-01-15,Delhi,ACTIVE 
+35,,c@z,31,,,CHENNAI,ACTIVE 
+36,  alice smith,,29,49361.28,03-04-2024,mumbai,inactive
+37,,E@Q.COM ,42,69435.08,,Mumbai,Inactive
+38,Eve Black,bad-email,42,61953.94,,Delhi,Active
+39,BOB JONES ,b@y.org,150,43341.18,15/02/2024,Delhi,Inactive
+40,dave brown,E@Q.COM ,55,55129.38,15/02/2024,CHENNAI,Active
+41,  alice smith,d@w.io,29,48336.3,15/02/2024,Delhi,ACTIVE 
+42,Eve Black,bad-email,55,49440.73,,CHENNAI,Inactive
+43,Eve Black,d@w.io,-4,53667.93,not a date,Delhi,Inactive
+44,Carol  White,c@z,n/a,57572.54,2024-03-30,CHENNAI,Inactive
+45,  alice smith,E@Q.COM ,150,48946.67,,Chennai,Active
+46,,b@y.org,37,61574.66,not a date,Delhi,Inactive
+47,Carol  White,E@Q.COM ,n/a,41722.56,,Chennai,Inactive
+48,,E@Q.COM ,,52057.05,,Delhi,Inactive
+49,Eve Black,b@y.org,55,75379.06,2024-01-15,Chennai,active
+50,Eve Black,b@y.org,-4,54007.72,2024-03-30,chennai ,inactive
+51,Eve Black,c@z,n/a,64898.93,03-04-2024,mumbai,Inactive
+52,BOB JONES ,a@x.com,29,,03-04-2024,,inactive
+53,Carol  White,bad-email,42,57226.99,2024-01-15,CHENNAI,Active
+54,Carol  White,c@z,-4,51488.95,15/02/2024,Chennai,inactive
+55,Carol  White,E@Q.COM ,,50466.33,not a date,chennai ,active
+56,  alice smith,E@Q.COM ,,44984.66,03-04-2024,,ACTIVE 
+57,dave brown,b@y.org,150,55872.71,2024-01-15,Delhi,inactive
+58,  alice smith,E@Q.COM ,29,44336.17,not a date,Chennai,ACTIVE 
+59,Eve Black,a@x.com,25,57990.27,15/02/2024,CHENNAI,inactive
+60,Eve Black,,42,61767.58,15/02/2024,chennai ,Active
+61,,,31,55298.78,not a date,chennai ,inactive
+62,Eve Black,E@Q.COM ,150,49423.76,2024-03-30,Delhi,inactive
+63,Carol  White,b@y.org,25,56085.69,not a date,mumbai,inactive
+64,,E@Q.COM ,42,49221.94,15/02/2024,chennai ,Active
+65,Carol  White,a@x.com,,60419.92,03-04-2024,mumbai,Active
+66,BOB JONES ,c@z,29,35517.35,2024-01-15,CHENNAI,Active
+67,,c@z,,48979.53,,Chennai,ACTIVE 
+68,Carol  White,bad-email,-4,34082.69,2024-01-15,Mumbai,ACTIVE 
+69,  alice smith,a@x.com,55,,03-04-2024,chennai ,Active
+70,Carol  White,,31,64274.76,2024-03-30,chennai ,ACTIVE 
+71,Eve Black,bad-email,55,60056.66,2024-03-30,,Active
+72,BOB JONES ,d@w.io,29,45524.68,2024-01-15,mumbai,Active
+73,Carol  White,bad-email,29,38477.47,03-04-2024,Chennai,inactive
+74,  alice smith,bad-email,25,25319.24,2024-01-15,Delhi,Inactive
+75,Eve Black,E@Q.COM ,29,47108.54,not a date,mumbai,Active
+76,Carol  White,a@x.com,150,73783.74,03-04-2024,,Inactive
+77,BOB JONES ,,,55913.96,,Delhi,ACTIVE 
+78,BOB JONES ,,25,46963.85,03-04-2024,CHENNAI,active
+79,dave brown,bad-email,,56185.72,15/02/2024,Mumbai,Active
+80,Eve Black,b@y.org,55,37951.37,03-04-2024,Mumbai,active
+81,,a@x.com,150,49324.09,03-04-2024,Delhi,active
+82,Carol  White,E@Q.COM ,31,52895.3,15/02/2024,chennai ,Active
+83,  alice smith,E@Q.COM ,55,51225.09,2024-01-15,CHENNAI,ACTIVE 
+84,Eve Black,b@y.org,55,59117.26,,chennai ,inactive
+85,dave brown,a@x.com,31,55101.81,2024-01-15,CHENNAI,active
+86,Eve Black,a@x.com,-4,,not a date,chennai ,Inactive
+87,  alice smith,a@x.com,n/a,45804.65,15/02/2024,Chennai,Active
+88,BOB JONES ,,,60080.34,2024-01-15,,active
+89,Eve Black,E@Q.COM ,n/a,66660.43,03-04-2024,Chennai,inactive
+90,Eve Black,b@y.org,150,43268.65,2024-01-15,,inactive
+91,Carol  White,,55,44010.74,03-04-2024,Chennai,inactive
+92,Eve Black,b@y.org,150,64022.06,03-04-2024,Delhi,active
+93,,bad-email,55,50277.9,2024-01-15,CHENNAI,active
+94,Carol  White,d@w.io,55,64634.39,15/02/2024,Mumbai,Active
+95,,,25,48017.18,03-04-2024,chennai ,ACTIVE 
+96,BOB JONES ,E@Q.COM ,42,65095.41,not a date,Mumbai,Inactive
+97,BOB JONES ,a@x.com,150,53183.37,2024-01-15,Mumbai,Active
+98,Eve Black,b@y.org,,54324.06,,Mumbai,active
+99,dave brown,b@y.org,25,66082.46,15/02/2024,CHENNAI,Inactive
+100,  alice smith,bad-email,25,48744.07,2024-01-15,Mumbai,active
+101,Eve Black,E@Q.COM ,,43529.9,,Delhi,active
+102,BOB JONES ,,29,47962.92,2024-01-15,Mumbai,ACTIVE 
+103,Eve Black,bad-email,31,,not a date,CHENNAI,ACTIVE 
+104,  alice smith,E@Q.COM ,31,37908.17,,Chennai,inactive
+105,Eve Black,c@z,31,57737.24,not a date,CHENNAI,Inactive
+106,Eve Black,c@z,,47151.06,not a date,Chennai,Inactive
+107,Eve Black,c@z,25,62330.31,2024-03-30,chennai ,Active
+108,dave brown,b@y.org,,30451.66,2024-01-15,,Inactive
+109,Carol  White,E@Q.COM ,n/a,44920.91,not a date,Chennai,inactive
+110,Eve Black,a@x.com,n/a,36821.79,,Mumbai,active
+111,BOB JONES ,b@y.org,29,44563.93,2024-01-15,Delhi,Inactive
+112,Eve Black,b@y.org,,54228.99,,,active
+113,dave brown,b@y.org,150,50386.96,2024-03-30,chennai ,ACTIVE 
+114,Carol  White,a@x.com,150,49719.6,not a date,chennai ,inactive
+115,dave brown,a@x.com,55,50567.34,2024-01-15,CHENNAI,Active
+116,dave brown,d@w.io,150,53830.49,not a date,Mumbai,Active
+117,  alice smith,E@Q.COM ,,42923.18,15/02/2024,,ACTIVE 
+118,  alice smith,a@x.com,n/a,58361.65,15/02/2024,chennai ,Inactive
+119,BOB JONES ,bad-email,42,57963.99,03-04-2024,chennai ,Active
+120,  alice smith,c@z,,,2024-01-15,chennai ,inactive
+121,Carol  White,E@Q.COM ,31,57008.8,2024-03-30,,ACTIVE 
+122,Eve Black,d@w.io,55,54667.76,not a date,Chennai,active
+123,dave brown,,-4,70315.66,2024-01-15,CHENNAI,inactive
+124,Carol  White,d@w.io,31,51216.15,15/02/2024,Chennai,Inactive
+125,,bad-email,150,49236.25,2024-03-30,chennai ,ACTIVE 
+126,dave brown,b@y.org,31,45218.25,not a date,,active
+127,  alice smith,E@Q.COM ,150,42709.64,,Chennai,active
+128,Eve Black,,25,40799.75,,CHENNAI,ACTIVE 
+129,dave brown,a@x.com,n/a,44000.82,15/02/2024,,ACTIVE 
+130,dave brown,,29,51363.88,2024-01-15,mumbai,ACTIVE 
+131,dave brown,a@x.com,150,55008.66,2024-01-15,Chennai,Active
+132,dave brown,,n/a,52460.28,not a date,Mumbai,ACTIVE 
+133,  alice smith,,55,45110.18,2024-01-15,,Active
+134,dave brown,a@x.com,150,60101.66,15/02/2024,CHENNAI,inactive
+135,Eve Black,c@z,42,58654.71,,Mumbai,inactive
+136,BOB JONES ,a@x.com,29,50563.17,,Mumbai,inactive
+137,dave brown,c@z,150,,,mumbai,active
+138,  alice smith,E@Q.COM ,37,56935.85,15/02/2024,chennai ,Inactive
+139,Carol  White,a@x.com,150,53691.76,not a date,Delhi,active
+140,Carol  White,bad-email,-4,38966.85,not a date,,Inactive
+141,,E@Q.COM ,-4,51388.18,15/02/2024,Chennai,active
+142,BOB JONES ,bad-email,150,54358.32,not a date,Delhi,ACTIVE 
+143,BOB JONES ,a@x.com,29,43902.75,not a date,Delhi,active
+144,Carol  White,c@z,42,53708.59,2024-03-30,Delhi,active
+145,,c@z,150,38906.6,03-04-2024,CHENNAI,inactive
+146,,d@w.io,37,64025.67,03-04-2024,Mumbai,inactive
+147,  alice smith,bad-email,,63231.55,not a date,Delhi,active
+148,BOB JONES ,E@Q.COM ,37,49727.34,03-04-2024,chennai ,Inactive
+149,Eve Black,c@z,37,55271.09,03-04-2024,Delhi,Active
+150,  alice smith,bad-email,31,30310.7,not a date,,Active
+151,,E@Q.COM ,55,41592.87,15/02/2024,mumbai,Active
+152,BOB JONES ,E@Q.COM ,31,49355.99,03-04-2024,CHENNAI,ACTIVE 
+153,,c@z,25,42350.8,03-04-2024,Mumbai,active
+154,BOB JONES ,a@x.com,55,,,Chennai,ACTIVE 
+155,Carol  White,d@w.io,,69975.67,2024-01-15,,Active
+156,dave brown,c@z,n/a,41410.47,2024-03-30,CHENNAI,active
+157,  alice smith,b@y.org,150,44462.83,,Chennai,Active
+158,dave brown,d@w.io,37,54119.04,not a date,Delhi,inactive
+159,dave brown,,31,66500.05,,mumbai,inactive
+160,Eve Black,a@x.com,150,40998.63,2024-01-15,mumbai,Active
+161,,,31,54241.33,2024-01-15,Chennai,Active
+162,dave brown,a@x.com,,68391.69,03-04-2024,Delhi,inactive
+163,Carol  White,,55,37134.17,2024-03-30,mumbai,inactive
+164,Carol  White,bad-email,55,40470.38,not a date,Delhi,Inactive
+165,Carol  White,a@x.com,37,48187.54,2024-03-30,Delhi,Inactive
+166,Eve Black,E@Q.COM ,150,47314.7,2024-03-30,chennai ,Inactive
+167,BOB JONES ,b@y.org,29,59313.41,,chennai ,Inactive
+168,BOB JONES ,d@w.io,n/a,54174.94,2024-01-15,,ACTIVE 
+169,Carol  White,b@y.org,31,36025.34,03-04-2024,Mumbai,Active
+170,  alice smith,E@Q.COM ,37,56638.69,,Mumbai,Active
+171,  alice smith,,29,,not a date,CHENNAI,Active
+172,  alice smith,,55,63470.02,2024-03-30,mumbai,inactive
+173,Eve Black,c@z,25,46351.71,2024-01-15,Delhi,inactive
+174,Eve Black,c@z,150,46270.46,03-04-2024,Chennai,Inactive
+175,Eve Black,d@w.io,-4,56870.18,2024-03-30,Mumbai,active
+176,Carol  White,,55,58866.34,2024-01-15,,ACTIVE 
+177,Eve Black,,n/a,56032.89,2024-03-30,chennai ,Active
+178,  alice smith,a@x.com,31,36829.62,,chennai ,Inactive
+179,,d@w.io,42,56842.31,15/02/2024,,Active
+180,dave brown,a@x.com,-4,42691.23,15/02/2024,Chennai,active
+181,,bad-email,-4,54117.49,03-04-2024,CHENNAI,ACTIVE 
+182,  alice smith,,29,39186.39,15/02/2024,Mumbai,Inactive
+183,Carol  White,b@y.org,31,56016.9,,Delhi,Inactive
+184,Eve Black,,31,44740.61,,Chennai,active
+185,Carol  White,c@z,n/a,40456.29,,Mumbai,Active
+186,Carol  White,b@y.org,,58424.38,,chennai ,active
+187,  alice smith,bad-email,25,54174.8,15/02/2024,Delhi,Active
+188,Carol  White,c@z,29,,15/02/2024,mumbai,ACTIVE 
+189,BOB JONES ,,,65060.61,2024-03-30,Mumbai,Active
+190,BOB JONES ,d@w.io,25,48034.13,2024-03-30,CHENNAI,active
+191,Eve Black,E@Q.COM ,25,52288.97,,chennai ,ACTIVE 
+192,dave brown,E@Q.COM ,n/a,54420.22,03-04-2024,,active
+193,dave brown,,150,46423.01,not a date,mumbai,Active
+194,Carol  White,d@w.io,-4,56240.23,,CHENNAI,active
+195,,bad-email,n/a,47198.93,not a date,CHENNAI,active
+196,  alice smith,bad-email,42,48295.26,2024-03-30,Delhi,ACTIVE 
+197,Carol  White,a@x.com,55,64263.78,2024-03-30,Delhi,Inactive
+198,  alice smith,bad-email,n/a,42634.73,not a date,Mumbai,inactive
+199,Carol  White,E@Q.COM ,37,30284.98,2024-01-15,CHENNAI,active
+200,,bad-email,n/a,66498.43,03-04-2024,mumbai,active
+201,Carol  White,a@x.com,25,74943.95,not a date,mumbai,Active
+202,,d@w.io,37,48352.58,03-04-2024,mumbai,inactive
+203,Carol  White,E@Q.COM ,,34568.46,not a date,Chennai,inactive
+204,Eve Black,E@Q.COM ,55,49205.64,03-04-2024,Mumbai,Inactive
+205,Carol  White,b@y.org,150,,,mumbai,Active
+206,BOB JONES ,c@z,150,50290.69,not a date,,active
+207,Eve Black,c@z,,41979.51,2024-03-30,Mumbai,active
+208,,b@y.org,31,57216.05,2024-01-15,CHENNAI,active
+209,BOB JONES ,b@y.org,37,56720.57,03-04-2024,Mumbai,active
+210,Eve Black,b@y.org,55,38550.35,,chennai ,Inactive
+211,BOB JONES ,E@Q.COM ,25,58292.77,03-04-2024,Chennai,Active
+212,Eve Black,,-4,70474.16,,mumbai,Inactive
+213,Eve Black,,29,53547.64,,,ACTIVE 
+214,Carol  White,,42,48964.07,03-04-2024,Delhi,ACTIVE 
+215,Eve Black,E@Q.COM ,150,50721.97,not a date,mumbai,ACTIVE 
+216,BOB JONES ,a@x.com,-4,57537.31,2024-01-15,Chennai,Inactive
+217,  alice smith,E@Q.COM ,25,36423.96,2024-01-15,,active
+218,  alice smith,a@x.com,31,53479.52,15/02/2024,Mumbai,active
+219,Carol  White,c@z,29,48485.82,2024-03-30,CHENNAI,ACTIVE 
+220,,d@w.io,55,68630.43,03-04-2024,,Active
+221,  alice smith,bad-email,25,50432.45,2024-03-30,Delhi,ACTIVE 
+222,Carol  White,b@y.org,29,,2024-01-15,Delhi,inactive
+223,Eve Black,b@y.org,31,42066.33,15/02/2024,chennai ,ACTIVE 
+224,BOB JONES ,,29,57285.33,,,Active
+225,Eve Black,bad-email,29,54874.6,,Mumbai,Active
+226,BOB JONES ,bad-email,25,44178.57,2024-03-30,Mumbai,inactive
+227,Eve Black,E@Q.COM ,29,53596.57,03-04-2024,Delhi,Active
+228,dave brown,b@y.org,-4,62912.67,03-04-2024,mumbai,ACTIVE 
+229,dave brown,E@Q.COM ,-4,49085.87,,chennai ,ACTIVE 
+230,BOB JONES ,E@Q.COM ,25,36772.34,,CHENNAI,inactive
+231,Carol  White,d@w.io,42,51841.93,not a date,CHENNAI,inactive
+232,,b@y.org,42,43878.19,2024-03-30,,ACTIVE 
+233,  alice smith,b@y.org,n/a,48918.93,not a date,Delhi,Active
+234,Eve Black,b@y.org,31,51265.71,15/02/2024,CHENNAI,Active
+235,Carol  White,d@w.io,-4,36649.13,2024-03-30,Delhi,ACTIVE 
+236,Eve Black,b@y.org,150,37459.07,not a date,Delhi,Active
+237,dave brown,c@z,-4,56338.6,not a date,CHENNAI,inactive
+238,Carol  White,a@x.com,31,47295.53,not a date,CHENNAI,Active
+239,BOB JONES ,c@z,25,,2024-03-30,,inactive
+240,dave brown,a@x.com,55,59063.6,2024-03-30,Mumbai,inactive
+241,  alice smith,d@w.io,42,54451.33,2024-01-15,chennai ,Inactive
+242,dave brown,a@x.com,29,45575.13,not a date,Delhi,active
+243,  alice smith,b@y.org,55,40148.53,not a date,mumbai,inactive
+244,dave brown,b@y.org,25,59522.27,,Mumbai,active
+245,dave brown,,25,55144.16,not a date,Delhi,Active
+246,  alice smith,a@x.com,25,73443.42,2024-03-30,,active
+247,Eve Black,c@z,31,55781.7,2024-01-15,CHENNAI,active
+248,Carol  White,d@w.io,25,55489.33,15/02/2024,CHENNAI,active
+249,Eve Black,c@z,-4,50497.65,2024-03-30,chennai ,active
+250,  alice smith,d@w.io,29,59350.98,2024-03-30,mumbai,Inactive
+251,BOB JONES ,,55,57625.77,2024-03-30,CHENNAI,active
+252,Carol  White,bad-email,-4,63265.53,2024-03-30,CHENNAI,Active
+253,BOB JONES ,,55,47308.09,03-04-2024,mumbai,inactive
+254,BOB JONES ,bad-email,42,48081.33,2024-01-15,CHENNAI,Inactive
+255,dave brown,E@Q.COM ,42,47688.07,15/02/2024,Mumbai,Inactive
+256,  alice smith,c@z,-4,,2024-01-15,Mumbai,active
+257,Eve Black,,42,65485.37,15/02/2024,chennai ,Inactive
+258,  alice smith,E@Q.COM ,25,47870.44,03-04-2024,Chennai,inactive
+259,BOB JONES ,,29,48177.04,2024-01-15,Delhi,active
+260,dave brown,,-4,54826.7,2024-03-30,Chennai,ACTIVE 
+261,Eve Black,c@z,55,49788.15,2024-01-15,CHENNAI,Inactive
+262,BOB JONES ,a@x.com,55,60568.48,,mumbai,Active
+263,BOB JONES ,c@z,31,31734.0,03-04-2024,Chennai,active
+264,,b@y.org,150,44559.65,15/02/2024,mumbai,Inactive
+265,,E@Q.COM ,-4,44958.25,15/02/2024,Delhi,Inactive
+266,dave brown,b@y.org,29,31116.8,2024-01-15,mumbai,Inactive
+267,Carol  White,b@y.org,-4,43327.25,2024-03-30,CHENNAI,Inactive
+268,Carol  White,b@y.org,-4,43763.59,03-04-2024,Chennai,Inactive
+269,dave brown,d@w.io,n/a,50190.06,not a date,,ACTIVE 
+270,dave brown,c@z,25,62016.69,,CHENNAI,active
+271,BOB JONES ,E@Q.COM ,n/a,49794.45,2024-03-30,Delhi,inactive
+272,  alice smith,bad-email,42,42722.68,15/02/2024,chennai ,Active
+273,  alice smith,b@y.org,31,,2024-03-30,chennai ,ACTIVE 
+274,,a@x.com,31,61442.56,15/02/2024,Delhi,inactive
+275,Carol  White,a@x.com,29,43216.37,,,Inactive
+276,Carol  White,bad-email,,43804.83,15/02/2024,,Active
+277,Carol  White,E@Q.COM ,,57026.94,2024-03-30,Delhi,Active
+278,Eve Black,c@z,150,50006.17,not a date,chennai ,inactive
+279,  alice smith,E@Q.COM ,,57827.36,2024-01-15,,active
+280,  alice smith,a@x.com,29,51877.18,2024-03-30,mumbai,ACTIVE 
+281,BOB JONES ,a@x.com,25,58314.97,2024-03-30,chennai ,inactive
+282,Carol  White,,-4,42684.3,15/02/2024,Chennai,ACTIVE 
+283,Eve Black,a@x.com,n/a,51891.24,2024-01-15,,Active
+284,Carol  White,a@x.com,31,50103.79,2024-01-15,chennai ,Inactive
+285,Carol  White,bad-email,-4,41056.98,2024-01-15,Delhi,Active
+286,,E@Q.COM ,150,37928.7,2024-03-30,Chennai,inactive
+287,  alice smith,d@w.io,25,58171.74,2024-01-15,chennai ,ACTIVE 
+288,dave brown,a@x.com,31,48841.43,,chennai ,active
+289,dave brown,,25,42799.48,15/02/2024,chennai ,ACTIVE 
+290,Carol  White,,42,,not a date,mumbai,active
+291,Eve Black,,25,62152.17,03-04-2024,,Inactive
+292,BOB JONES ,E@Q.COM ,150,31473.36,2024-03-30,,inactive
+293,,b@y.org,,38530.25,,Delhi,Active
+294,BOB JONES ,E@Q.COM ,55,43694.02,2024-01-15,chennai ,ACTIVE 
+295,dave brown,bad-email,150,65150.61,15/02/2024,,inactive
+296,dave brown,,29,54543.28,15/02/2024,Mumbai,Active
+297,,d@w.io,,58905.86,2024-01-15,Mumbai,Active
+298,Carol  White,,25,41738.55,15/02/2024,mumbai,ACTIVE 
+299,BOB JONES ,d@w.io,25,41924.18,15/02/2024,Delhi,Active
+300,  alice smith,d@w.io,29,56030.32,03-04-2024,,inactive
+190,BOB JONES ,d@w.io,25,48034.13,2024-03-30,CHENNAI,active
+124,Carol  White,d@w.io,31,51216.15,15/02/2024,Chennai,Inactive
+186,Carol  White,b@y.org,,58424.38,,chennai ,active
+214,Carol  White,,42,48964.07,03-04-2024,Delhi,ACTIVE 
+107,Eve Black,c@z,25,62330.31,2024-03-30,chennai ,Active
+128,Eve Black,,25,40799.75,,CHENNAI,ACTIVE 
+177,Eve Black,,n/a,56032.89,2024-03-30,chennai ,Active
+74,  alice smith,bad-email,25,25319.24,2024-01-15,Delhi,Inactive
+276,Carol  White,bad-email,,43804.83,15/02/2024,,Active
+243,  alice smith,b@y.org,55,40148.53,not a date,mumbai,inactive
+267,Carol  White,b@y.org,-4,43327.25,2024-03-30,CHENNAI,Inactive
+148,BOB JONES ,E@Q.COM ,37,49727.34,03-04-2024,chennai ,Inactive
+300,  alice smith,d@w.io,29,56030.32,03-04-2024,,inactive
+59,Eve Black,a@x.com,25,57990.27,15/02/2024,CHENNAI,inactive
+123,dave brown,,-4,70315.66,2024-01-15,CHENNAI,inactive
+79,dave brown,bad-email,,56185.72,15/02/2024,Mumbai,Active
+12,,d@w.io,n/a,55257.3,15/02/2024,Chennai,Active
+168,BOB JONES ,d@w.io,n/a,54174.94,2024-01-15,,ACTIVE 
+221,  alice smith,bad-email,25,50432.45,2024-03-30,Delhi,ACTIVE 
+30,Carol  White,c@z,37,54825.17,,chennai ,Active
+28,Eve Black,a@x.com,37,54997.63,2024-01-15,chennai ,Inactive
+111,BOB JONES ,b@y.org,29,44563.93,2024-01-15,Delhi,Inactive
+252,Carol  White,bad-email,-4,63265.53,2024-03-30,CHENNAI,Active
+13,Eve Black,a@x.com,150,63885.95,03-04-2024,CHENNAI,ACTIVE 
+106,Eve Black,c@z,,47151.06,not a date,Chennai,Inactive
