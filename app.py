@@ -23,93 +23,38 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-.stApp {
-    background: #F4F7FB;
-    color: #263449;
-}
-
-[data-testid="stSidebar"] {
-    background: #FFFFFF;
-    border-right: 1px solid #E4EAF2;
-}
-
-.block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
-}
-
-h1, h2, h3, h4 {
-    color: #1E293B !important;
-}
-
-div[data-testid="stMetric"] {
-    background: #FFFFFF;
-    border: 1px solid #E3EAF2;
-    padding: 18px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.04);
-    transition: all 0.25s ease;
-    animation: appear 0.5s ease;
-}
-
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(30, 41, 59, 0.08);
-}
-
-div[data-testid="stMetricValue"] {
-    color: #0D9D87 !important;
-}
-
-.stButton button {
-    background: #14B8A6;
-    color: white;
-    border-radius: 10px;
-    border: 0;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.stButton button:hover {
-    background: #0E9788;
-    color: white;
-    transform: translateY(-2px);
-}
-
-div[data-testid="stPlotlyChart"] {
-    background: #FFFFFF;
-    border: 1px solid #E5EAF1;
-    border-radius: 14px;
-    padding: 8px;
-    animation: appear 0.5s ease;
-}
-
-div[data-testid="stDataFrame"] {
-    background: #FFFFFF;
-    border-radius: 12px;
-}
-
-div[data-testid="stFileUploader"] {
-    background: #FFFFFF;
-    border: 1px dashed #B9C9D9;
-    border-radius: 12px;
-    padding: 10px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-hr {
-    border-color: #E2E8F0;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--ink:#17243b;--muted:#718096;--line:#e8edf5;--violet:#7057e8;--blue:#3978e8;--teal:#17a995;--canvas:#f5f7fc}
+html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
+.stApp{background:radial-gradient(ellipse at 8% 0%,rgba(112,87,232,.09),transparent 32%),radial-gradient(ellipse at 94% 8%,rgba(57,120,232,.08),transparent 28%),var(--canvas);color:var(--ink)}
+[data-testid="stHeader"]{background:rgba(245,247,252,.82)}
+.block-container{max-width:1500px;padding-top:2rem;padding-bottom:3rem}
+h1,h2,h3,h4{font-family:'Manrope',sans-serif!important;color:var(--ink)!important;letter-spacing:-.035em}
+h1{font-size:2.45rem!important;font-weight:800!important}h2{font-weight:800!important}h3,h4{font-weight:700!important}
+p,li,label,.stCaption{color:#53627a}
+[data-testid="stSidebar"]{background:linear-gradient(165deg,#17243b 0%,#202d4a 58%,#30265e 100%);border-right:0}
+[data-testid="stSidebar"] *{color:#edf2ff!important}
+[data-testid="stSidebar"] [data-testid="stFileUploader"]{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.32);border-radius:16px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:8px 10px;border-radius:10px}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:rgba(255,255,255,.1)}
+[data-testid="stSidebar"] hr{border-color:rgba(255,255,255,.15)}
+[data-testid="stMetric"]{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 8px 28px rgba(29,43,75,.055);transition:transform .22s ease,box-shadow .22s ease;animation:riseIn .5s both}
+[data-testid="stMetric"]:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(65,75,130,.12)}
+[data-testid="stMetricLabel"]{font-weight:600;color:#718096!important}
+[data-testid="stMetricValue"]{color:var(--violet)!important;font-family:'Manrope',sans-serif;font-weight:800}
+.stButton>button,.stDownloadButton>button{border:0;border-radius:12px;background:linear-gradient(115deg,#7057e8,#3978e8);color:#fff;font-weight:700;padding:.62rem 1.15rem;box-shadow:0 7px 18px rgba(93,91,220,.2);transition:transform .2s,box-shadow .2s}
+.stButton>button:hover,.stDownloadButton>button:hover{color:#fff;transform:translateY(-2px);box-shadow:0 11px 24px rgba(93,91,220,.3)}
+.stButton>button:focus,.stDownloadButton>button:focus{color:#fff;border-color:#a99bf5}
+[data-testid="stFileUploader"]{background:linear-gradient(135deg,#fff,#f8faff);border:1.5px dashed #b9c4e0;border-radius:18px;padding:14px}
+[data-testid="stPlotlyChart"],[data-testid="stDataFrame"],[data-testid="stTable"]{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 22px rgba(29,43,75,.04);overflow:hidden}
+[data-testid="stTabs"] button{font-weight:700}
+[data-testid="stAlert"]{border-radius:14px}
+[data-testid="stExpander"]{background:#fff;border:1px solid var(--line);border-radius:14px}
+[data-testid="stProgressBar"]>div>div{background:linear-gradient(90deg,#7057e8,#17a995)}
+.stSelectbox>div>div,.stTextInput>div>div,.stNumberInput>div>div,.stMultiSelect>div>div{border-radius:11px}
+hr{border-color:#e5eaf3}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.block-container{padding:1rem 1rem 2rem}h1{font-size:1.9rem!important}[data-testid="stMetric"]{padding:14px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -728,7 +673,101 @@ else:
 
 
     # ======================================================
-    # 12. EXPLORE CHARTS PAGE
+    # ======================================================
+    # 12. SMART DATA INSIGHTS (LOCAL — NO PAID AI API)
+    # ======================================================
+
+    elif page == "Insights":
+
+        st.markdown("## ✨ Smart Data Insights")
+        st.caption("Automatic statistical discovery runs locally on your dataset — no paid AI key or external API required.")
+        insight_tabs = st.tabs(["Highlights", "Outliers", "Relationships", "Column profiles"])
+
+        with insight_tabs[0]:
+            st.markdown("### Dataset at a glance")
+            a, b, d = st.columns(3)
+            a.metric("Numeric fields", len(numeric_columns))
+            b.metric("Categorical fields", len(categorical_columns))
+            d.metric("Date fields", len(date_columns))
+            if missing_count:
+                st.warning(f"{missing_count:,} missing cells ({missing_count / max(total_cells, 1) * 100:.1f}% of the dataset).")
+            else:
+                st.success("No missing cells detected.")
+            if duplicate_count:
+                st.warning(f"{duplicate_count:,} duplicate rows can be reviewed or removed in Data Cleaning.")
+            else:
+                st.success("No exact duplicate rows detected.")
+            for col in numeric_columns[:10]:
+                values = pd.to_numeric(df[col], errors="coerce").dropna()
+                if len(values) > 2:
+                    skew = float(values.skew())
+                    if pd.notna(skew) and abs(skew) >= 1:
+                        st.info(f"{col} has a {'right' if skew > 0 else 'left'}-skewed distribution (skewness {skew:.2f}); compare median with mean.")
+            if numeric_columns:
+                st.markdown("### Numeric summary")
+                st.dataframe(df[numeric_columns].describe().T, use_container_width=True)
+
+        with insight_tabs[1]:
+            st.markdown("### Potential numeric outliers")
+            st.caption("Uses the 1.5 × IQR rule. These are review flags, not automatic errors.")
+            if numeric_columns:
+                rows = []
+                for col in numeric_columns:
+                    values = pd.to_numeric(df[col], errors="coerce").dropna()
+                    if values.empty: continue
+                    q1, q3 = values.quantile(.25), values.quantile(.75)
+                    spread = q3 - q1
+                    low, high = q1 - 1.5 * spread, q3 + 1.5 * spread
+                    count = int(((values < low) | (values > high)).sum())
+                    rows.append({"Column": col, "Outliers": count, "Outlier (%)": round(count / len(values) * 100, 2), "Lower fence": low, "Upper fence": high})
+                if rows:
+                    st.dataframe(pd.DataFrame(rows).sort_values("Outliers", ascending=False), use_container_width=True, hide_index=True)
+                    selected = st.selectbox("Inspect outliers in", numeric_columns, key="insight_outlier_column")
+                    values = pd.to_numeric(df[selected], errors="coerce")
+                    q1, q3 = values.quantile(.25), values.quantile(.75)
+                    spread = q3 - q1
+                    flagged = df.loc[(values < q1 - 1.5 * spread) | (values > q3 + 1.5 * spread)]
+                    st.caption(f"{len(flagged):,} flagged records")
+                    if not flagged.empty: st.dataframe(flagged.head(200), use_container_width=True, hide_index=True)
+                else: st.info("No numeric values available for outlier analysis.")
+            else: st.info("No numeric columns detected.")
+
+        with insight_tabs[2]:
+            st.markdown("### Correlation explorer")
+            if len(numeric_columns) >= 2:
+                corr = df[numeric_columns].corr(numeric_only=True)
+                fig_corr = px.imshow(corr, text_auto=".2f", color_continuous_scale=["#e7eaff", "#8b7cf0", "#273b72"], zmin=-1, zmax=1, aspect="auto")
+                fig_corr.update_layout(height=max(380, len(numeric_columns) * 42), margin=dict(l=20, r=20, t=35, b=20))
+                st.plotly_chart(fig_corr, use_container_width=True)
+                pairs = []
+                for n, left in enumerate(numeric_columns):
+                    for right in numeric_columns[n + 1:]:
+                        value = corr.loc[left, right]
+                        if pd.notna(value): pairs.append({"Field 1": left, "Field 2": right, "Correlation": round(float(value), 3)})
+                if pairs:
+                    pairs_df = pd.DataFrame(pairs)
+                    pairs_df["_strength"] = pairs_df["Correlation"].abs()
+                    st.markdown("#### Strongest relationships")
+                    st.dataframe(pairs_df.sort_values("_strength", ascending=False).drop(columns="_strength").head(15), use_container_width=True, hide_index=True)
+            else: st.info("At least two numeric columns are needed for correlation analysis.")
+
+        with insight_tabs[3]:
+            st.markdown("### Column-level profiles")
+            profiles = []
+            for col in df.columns:
+                series = df[col]
+                mode = series.mode(dropna=True)
+                item = {"Column": col, "Type": str(series.dtype), "Filled": int(series.notna().sum()), "Missing": int(series.isna().sum()), "Unique": int(series.nunique(dropna=True)), "Unique (%)": round(series.nunique(dropna=True) / max(len(series), 1) * 100, 1)}
+                if pd.api.types.is_numeric_dtype(series) and series.notna().any():
+                    item.update({"Mean": round(float(series.mean()), 3), "Median": round(float(series.median()), 3), "Min": series.min(), "Max": series.max()})
+                else:
+                    item["Most common"] = str(mode.iloc[0])[:80] if not mode.empty else "—"
+                profiles.append(item)
+            profile_df = pd.DataFrame(profiles)
+            st.dataframe(profile_df, use_container_width=True, hide_index=True)
+            st.download_button("Download column profiles (CSV)", profile_df.to_csv(index=False).encode("utf-8"), "autoclean_column_profiles.csv", "text/csv")
+
+    # 13. EXPLORE CHARTS PAGE
     # ======================================================
 
     elif page == "Explore Charts":
@@ -952,7 +991,7 @@ else:
 
 
     # ======================================================
-    # 13. DATA CLEANING PAGE
+    # 14. DATA CLEANING PAGE
     # ======================================================
 
     elif page == "Data Cleaning":
@@ -1169,7 +1208,7 @@ else:
 
 
     # ======================================================
-    # 14. QUALITY REPORT PAGE
+    # 15. QUALITY REPORT PAGE
     # ======================================================
 
     elif page == "Quality Report":
