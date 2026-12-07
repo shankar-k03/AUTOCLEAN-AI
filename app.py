@@ -850,6 +850,86 @@ else:
     # 14. LOCAL MACHINE LEARNING & STATISTICS
     # ======================================================
 
+    elif page == "Forecasting Studio":
+
+        from autoclean.model_lab import linear_forecast
+        import math
+
+        st.markdown("## Forecasting Studio")
+        st.caption("Build a transparent local trend baseline, validate it on a held-out tail, and inspect the forecast. No external AI API is used.")
+        numeric = df.select_dtypes(include="number").columns.tolist()
+        if not numeric:
+            st.warning("This dataset has no numeric fields to forecast.")
+        else:
+            fc1, fc2 = st.columns([2, 1])
+            with fc1:
+                target = st.selectbox("Metric to forecast", numeric, key="forecast_target")
+            with fc2:
+                horizon = st.slider("Forecast horizon (rows)", 1, 36, 6, key="forecast_horizon")
+            series = pd.to_numeric(df[target], errors="coerce").replace([float("inf"), float("-inf")], pd.NA).dropna().reset_index(drop=True)
+            a, b, d = st.columns(3)
+            a.metric("Valid observations", f"{len(series):,}")
+            b.metric("Missing / invalid", f"{len(df) - len(series):,}")
+            d.metric("Forecast method", "Linear trend")
+            if len(series) < 10:
+                st.info("At least 10 valid observations are required for holdout validation and forecasting.")
+            elif st.button("Run forecast", type="primary", key="run_forecast_studio"):
+                try:
+                    test_size = max(2, int(round(len(series) * 0.2)))
+                    train, actual = series.iloc[:-test_size], series.iloc[-test_size:]
+                    validation = linear_forecast(train, len(actual))["Forecast"]
+                    errors = actual.reset_index(drop=True) - validation
+                    mae = float(errors.abs().mean())
+                    rmse = math.sqrt(float((errors ** 2).mean()))
+                    future = linear_forecast(series, horizon)
+                    st.markdown("### Backtest results")
+                    m1, m2, m3 = st.columns(3)
+                    m1.metric("MAE", f"{mae:,.4g}")
+                    m2.metric("RMSE", f"{rmse:,.4g}")
+                    m3.metric("Holdout rows", f"{test_size:,}")
+                    history = pd.DataFrame({"Step": range(max(1, len(series)-199), len(series)+1), "Value": series.tail(200)})
+                    history["Type"] = "Historical"
+                    future_plot = pd.DataFrame({"Step": range(len(series)+1, len(series)+horizon+1), "Value": future["Forecast"]})
+                    future_plot["Type"] = "Forecast"
+                    combined = pd.concat([history, future_plot], ignore_index=True)
+                    fig = px.line(combined, x="Step", y="Value", color="Type", markers=True, color_discrete_map={"Historical":"#64748b", "Forecast":"#004ac6"})
+                    st.plotly_chart(style_chart(fig, height=420), use_container_width=True)
+                    st.markdown("### Forecast values")
+                    st.dataframe(future.round(4), use_container_width=True, hide_index=True)
+                    st.download_button("Download forecast CSV", future.to_csv(index=False).encode("utf-8"), "autoclean_forecast.csv", "text/csv")
+                    st.warning("This is a linear trend baseline, not a seasonal or causal model. Validation uses the final 20% of observations in chronological order. Forecasts are uncertain, not guarantees.")
+                except Exception as error:
+                    st.error(f"Forecast could not be generated: {error}")
+
+
+    elif page == "Anomaly Detection":
+
+        from autoclean.model_lab import flag_anomalies
+        st.markdown("## Anomaly Detection")
+        st.caption("Isolation Forest flags records that differ from selected numeric patterns. Flags are review candidates, not proof of errors.")
+        numeric = df.select_dtypes(include="number").columns.tolist()
+        if not numeric:
+            st.warning("Anomaly detection requires at least one numeric column.")
+        else:
+            anomaly_cols = st.multiselect("Numeric fields to inspect", numeric, default=numeric[:min(4, len(numeric))], key="dedicated_anomaly_cols")
+            contamination = st.slider("Expected anomaly proportion", 0.01, 0.20, 0.05, 0.01, key="dedicated_anomaly_rate")
+            if st.button("Scan dataset", type="primary", key="run_dedicated_anomaly"):
+                try:
+                    flagged = flag_anomalies(df, anomaly_cols, contamination)
+                    unusual = flagged[flagged["Anomaly"]]
+                    x1, x2, x3 = st.columns(3)
+                    x1.metric("Records scanned", f"{len(flagged):,}")
+                    x2.metric("Potential anomalies", f"{len(unusual):,}")
+                    x3.metric("Share flagged", f"{len(unusual) / max(len(flagged), 1) * 100:.1f}%")
+                    fig = px.histogram(flagged, x="Anomaly score", color="Anomaly", nbins=30, color_discrete_map={True:"#c2414b", False:"#6699ee"})
+                    st.plotly_chart(style_chart(fig), use_container_width=True)
+                    st.markdown("### Highest anomaly scores")
+                    st.dataframe(flagged.head(100), use_container_width=True, hide_index=True)
+                    st.download_button("Download full anomaly review", flagged.to_csv(index=False).encode("utf-8"), "autoclean_anomaly_review.csv", "text/csv")
+                    st.caption("Isolation Forest is sensitive to feature selection and the chosen expected anomaly proportion.")
+                except Exception as error:
+                    st.error(f"Anomaly scan could not be completed: {error}")
+
     elif active_page == "Model Lab":
 
         from autoclean.model_lab import (
