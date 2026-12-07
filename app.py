@@ -352,17 +352,25 @@ else:
     try:
 
         if uploaded_file.name.lower().endswith(".csv"):
-
-            df = pd.read_csv(uploaded_file)
-
+            try:
+                df = pd.read_csv(uploaded_file, encoding="utf-8-sig")
+            except UnicodeDecodeError:
+                uploaded_file.seek(0)
+                df = pd.read_csv(uploaded_file, encoding="cp1252")
         else:
-
             df = pd.read_excel(uploaded_file)
 
     except Exception as error:
 
         st.error(f"File reading error: {error}")
         st.stop()
+
+    # Keep cleaning results tied to the exact uploaded dataset.
+    dataset_signature = f"{uploaded_file.name}:{uploaded_file.size}"
+    if st.session_state.get("autoclean_dataset_signature") != dataset_signature:
+        st.session_state.pop("autoclean_result", None)
+        st.session_state.pop("autoclean_original", None)
+        st.session_state["autoclean_dataset_signature"] = dataset_signature
 
     if df.empty:
 
