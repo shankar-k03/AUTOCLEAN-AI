@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 from streamlit_plotly_events import plotly_events
 import io
 import time
+from autoclean.reporting import build_excel_report, build_pdf_report
 
 # ==========================================================
 # 1. PAGE SETTINGS
@@ -1405,6 +1406,14 @@ else:
         st.divider()
 
         # Missing values chart
+
+        st.markdown("### 📄 Export a professional report")
+        report_col1, report_col2 = st.columns(2)
+        safe_name = uploaded_file.name.rsplit(".", 1)[0]
+        with report_col1:
+            st.download_button("Download PDF report", build_pdf_report(df, uploaded_file.name), f"{safe_name}_quality_report.pdf", "application/pdf", use_container_width=True)
+        with report_col2:
+            st.download_button("Download Excel analysis workbook", build_excel_report(df, uploaded_file.name), f"{safe_name}_analysis_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
 
         st.markdown("### Missing Values by Column")
 
