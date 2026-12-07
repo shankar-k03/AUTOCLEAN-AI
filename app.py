@@ -307,8 +307,6 @@ page_routes = {
     "Data Workspace": "Overview",
     "AI Data Scientist": "AI Analyst",
     "Predictive Model Lab": "Model Lab",
-    "Forecasting Studio": "Model Lab",
-    "Anomaly Detection": "Model Lab",
     "Statistical Analysis": "Model Lab",
     "Data Explorer": "Explore Charts",
     "Quality Reports": "Quality Report",
