@@ -264,6 +264,7 @@ with st.sidebar:
         "Navigation",
         [
             "Overview",
+            "AI Analyst",
             "Explore Charts",
             "Insights",
             "Data Cleaning",
@@ -767,7 +768,61 @@ else:
             st.dataframe(profile_df, use_container_width=True, hide_index=True)
             st.download_button("Download column profiles (CSV)", profile_df.to_csv(index=False).encode("utf-8"), "autoclean_column_profiles.csv", "text/csv")
 
-    # 13. EXPLORE CHARTS PAGE
+    # 13. NO-KEY DATA ANALYST
+    # ======================================================
+
+    elif page == "AI Analyst":
+
+        from autoclean.local_analyst import answer_question, build_brief
+
+        st.markdown("## ✨ AI Data Analyst")
+        st.caption("Private, no-key analysis. Answers are calculated locally from your uploaded dataset; no external AI service is called.")
+
+        brief = build_brief(df)
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Rows", f"{len(df):,}")
+        k2.metric("Columns", f"{len(df.columns):,}")
+        k3.metric("Missing cells", f"{int(df.isna().sum().sum()):,}")
+        k4.metric("Numeric fields", f"{len(numeric_columns):,}")
+
+        with st.container(border=True):
+            st.markdown("### Dataset executive brief")
+            for item in brief:
+                st.markdown(f"- {item}")
+
+        st.markdown("### Ask a question about your data")
+        suggestions = [
+            "Give me a complete summary",
+            "Which columns have missing values?",
+            "Show numerical statistics",
+            "Find unusual values and outliers",
+            "What are the strongest correlations?",
+            "Show the most common values",
+            "What should I clean first?"
+        ]
+        chosen = st.selectbox("Quick questions", ["Choose a question..."] + suggestions)
+        question = st.text_input(
+            "Your question",
+            value="" if chosen == "Choose a question..." else chosen,
+            placeholder="Example: Which product category has the most records?",
+            key="local_analyst_question"
+        )
+        if st.button("Analyze dataset", type="primary"):
+            if question.strip():
+                st.session_state["local_analyst_answer"] = answer_question(df, question)
+            else:
+                st.warning("Enter a question or choose one from Quick questions.")
+
+        if st.session_state.get("local_analyst_answer"):
+            st.markdown("### Analyst response")
+            st.markdown(st.session_state["local_analyst_answer"])
+            st.caption("Method: deterministic Python/Pandas analysis. This is not a hosted large language model.")
+        with st.expander("How does the no-key analyst work?"):
+            st.write("The app computes answers directly from the uploaded dataset using Python and Pandas. It needs no API key, sends no dataset to an AI provider, and continues working without an internet connection after the app loads. It does not generate open-ended reasoning like ChatGPT; unsupported questions are identified rather than guessed.")
+
+
+    # ======================================================
+    # 14. EXPLORE CHARTS PAGE
     # ======================================================
 
     elif page == "Explore Charts":
