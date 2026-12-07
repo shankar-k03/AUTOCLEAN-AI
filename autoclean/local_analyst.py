@@ -85,7 +85,7 @@ def answer_question(df: pd.DataFrame, question: str) -> str:
     if any(word in q for word in ("statistic", "average", "mean", "median", "minimum", "maximum", "describe", "numeric")):
         if not numeric:
             return "No numeric columns were detected."
-        return "**Numerical summary** (count, mean, standard deviation, minimum, quartiles and maximum):\n\n" + df[numeric].describe().T.round(3).to_markdown()
+        return "**Numerical summary** (count, mean, standard deviation, minimum, quartiles and maximum):\n\n" + df[numeric].describe().T.round(3).to_string()
 
     if any(word in q for word in ("common", "popular", "top value", "frequency", "category")):
         categorical = df.select_dtypes(include=["object", "category", "bool", "string"]).columns.tolist()
