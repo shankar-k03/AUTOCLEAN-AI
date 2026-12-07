@@ -854,40 +854,61 @@ else:
         import math
 
         st.markdown("## Forecasting Studio")
-        st.caption("Build a transparent local trend baseline, validate it on a held-out tail, and inspect the forecast. No external AI API is used.")
+        st.caption("Compare simple, transparent forecasting baselines with chronological holdout validation. No external AI API is used.")
         numeric = df.select_dtypes(include="number").columns.tolist()
         if not numeric:
             st.warning("This dataset has no numeric fields to forecast.")
         else:
-            fc1, fc2 = st.columns([2, 1])
+            fc1, fc2, fc3 = st.columns([2, 1, 1])
             with fc1:
                 target = st.selectbox("Metric to forecast", numeric, key="forecast_target")
             with fc2:
                 horizon = st.slider("Forecast horizon (rows)", 1, 36, 6, key="forecast_horizon")
+            with fc3:
+                method = st.selectbox("Forecast method", ["Linear trend", "Moving average", "Seasonal naive"], key="forecast_method")
             series = pd.to_numeric(df[target], errors="coerce").replace([float("inf"), float("-inf")], pd.NA).dropna().reset_index(drop=True)
+            season = 7
+            if method == "Moving average":
+                window = st.slider("Moving average window", 2, min(30, max(2, len(series) - 2)), min(5, max(2, len(series) - 2)), key="forecast_window")
+            elif method == "Seasonal naive":
+                season = st.slider("Season length (observations)", 2, min(30, max(2, len(series) // 2)), min(7, max(2, len(series) // 2)), key="forecast_season")
             a, b, d = st.columns(3)
             a.metric("Valid observations", f"{len(series):,}")
             b.metric("Missing / invalid", f"{len(df) - len(series):,}")
-            d.metric("Forecast method", "Linear trend")
+            d.metric("Method", method)
             if len(series) < 10:
                 st.info("At least 10 valid observations are required for holdout validation and forecasting.")
             elif st.button("Run forecast", type="primary", key="run_forecast_studio"):
                 try:
                     test_size = max(2, int(round(len(series) * 0.2)))
                     train, actual = series.iloc[:-test_size], series.iloc[-test_size:]
-                    validation = linear_forecast(train, len(actual))["Forecast"]
+
+                    def make_forecast(values, steps):
+                        values = pd.Series(values, dtype="float64").reset_index(drop=True)
+                        if method == "Linear trend":
+                            return linear_forecast(values, steps)["Forecast"].reset_index(drop=True)
+                        if method == "Moving average":
+                            baseline = float(values.tail(window).mean())
+                            return pd.Series([baseline] * steps, dtype="float64")
+                        if len(values) < season:
+                            raise ValueError("Seasonal naive requires at least one complete season in the training data.")
+                        repeated = values.iloc[-season:].reset_index(drop=True)
+                        return pd.Series([float(repeated.iloc[i % season]) for i in range(steps)], dtype="float64")
+
+                    validation = make_forecast(train, len(actual))
                     errors = actual.reset_index(drop=True) - validation
                     mae = float(errors.abs().mean())
                     rmse = math.sqrt(float((errors ** 2).mean()))
-                    future = linear_forecast(series, horizon)
+                    future_values = make_forecast(series, horizon)
+                    future = pd.DataFrame({"Period": range(1, horizon + 1), "Forecast": future_values})
                     st.markdown("### Backtest results")
                     m1, m2, m3 = st.columns(3)
                     m1.metric("MAE", f"{mae:,.4g}")
                     m2.metric("RMSE", f"{rmse:,.4g}")
                     m3.metric("Holdout rows", f"{test_size:,}")
-                    history = pd.DataFrame({"Step": range(max(1, len(series)-199), len(series)+1), "Value": series.tail(200)})
+                    history = pd.DataFrame({"Step": range(max(1, len(series)-199), len(series)+1), "Value": series.tail(200).to_numpy()})
                     history["Type"] = "Historical"
-                    future_plot = pd.DataFrame({"Step": range(len(series)+1, len(series)+horizon+1), "Value": future["Forecast"]})
+                    future_plot = pd.DataFrame({"Step": range(len(series)+1, len(series)+horizon+1), "Value": future["Forecast"].to_numpy()})
                     future_plot["Type"] = "Forecast"
                     combined = pd.concat([history, future_plot], ignore_index=True)
                     fig = px.line(combined, x="Step", y="Value", color="Type", markers=True, color_discrete_map={"Historical":"#64748b", "Forecast":"#004ac6"})
@@ -895,10 +916,10 @@ else:
                     st.markdown("### Forecast values")
                     st.dataframe(future.round(4), use_container_width=True, hide_index=True)
                     st.download_button("Download forecast CSV", future.to_csv(index=False).encode("utf-8"), "autoclean_forecast.csv", "text/csv")
-                    st.warning("This is a linear trend baseline, not a seasonal or causal model. Validation uses the final 20% of observations in chronological order. Forecasts are uncertain, not guarantees.")
+                    st.caption(f"Backtest: last {test_size} observations held out in chronological order. MAE and RMSE are measured on that holdout.")
+                    st.warning("These are baseline forecasts, not seasonal decomposition or causal models. Forecasts are uncertain, and performance may change outside the observed data.")
                 except Exception as error:
                     st.error(f"Forecast could not be generated: {error}")
-
 
     elif page == "Anomaly Detection":
 
