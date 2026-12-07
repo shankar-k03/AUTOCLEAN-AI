@@ -1203,7 +1203,6 @@ else:
             if trim_spaces:
 
                 progress.progress(45, text="Trimming extra spaces...")
-                time.sleep(0.25)
 
                 text_columns = clean_df.select_dtypes(
                     include=["object", "string"]
@@ -1225,7 +1224,16 @@ else:
                 progress.progress(85, text="Filling missing values...")
                 time.sleep(0.25)
 
-                for col in clean_df.columns:\n                    if clean_df[col].isna().any():\n                        if pd.api.types.is_numeric_dtype(clean_df[col]):\n                            median_value = clean_df[col].median()\n                            if pd.notna(median_value):\n                                clean_df[col] = clean_df[col].fillna(median_value)\n                        else:\n                            modes = clean_df[col].mode(dropna=True)\n                            fill_value = modes.iloc[0] if not modes.empty else "Unknown"\n                            clean_df[col] = clean_df[col].fillna(fill_value)
+                for col in clean_df.columns:
+                    if clean_df[col].isna().any():
+                        if pd.api.types.is_numeric_dtype(clean_df[col]):
+                            median_value = clean_df[col].median()
+                            if pd.notna(median_value):
+                                clean_df[col] = clean_df[col].fillna(median_value)
+                        else:
+                            modes = clean_df[col].mode(dropna=True)
+                            fill_value = modes.iloc[0] if not modes.empty else "Unknown"
+                            clean_df[col] = clean_df[col].fillna(fill_value)
 
             progress.progress(100, text="Cleaning completed!")
             progress.empty()
