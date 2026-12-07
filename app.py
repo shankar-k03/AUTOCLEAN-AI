@@ -265,6 +265,7 @@ with st.sidebar:
         [
             "Overview",
             "AI Analyst",
+            "Model Lab",
             "Explore Charts",
             "Insights",
             "Data Cleaning",
@@ -819,6 +820,111 @@ else:
             st.caption("Method: deterministic Python/Pandas analysis. This is not a hosted large language model.")
         with st.expander("How does the no-key analyst work?"):
             st.write("The app computes answers directly from the uploaded dataset using Python and Pandas. It needs no API key, sends no dataset to an AI provider, and continues working without an internet connection after the app loads. It does not generate open-ended reasoning like ChatGPT; unsupported questions are identified rather than guessed.")
+
+
+    # ======================================================
+    # 14. LOCAL MACHINE LEARNING & STATISTICS
+    # ======================================================
+
+    elif page == "Model Lab":
+
+        from autoclean.model_lab import (
+            train_predictor, cluster_records, flag_anomalies,
+            statistical_tests, linear_forecast
+        )
+
+        st.markdown("## 🧠 Model Lab")
+        st.caption("Machine learning and statistical analysis run locally on this dataset. Results are exploratory, not guarantees.")
+
+        numeric = df.select_dtypes(include="number").columns.tolist()
+        usable_features = [c for c in df.columns if df[c].nunique(dropna=True) > 1]
+
+        tab_model, tab_cluster, tab_anomaly, tab_stats = st.tabs(
+            ["Predictive modelling", "Customer / record segments", "Anomaly detection", "Statistics & forecast"]
+        )
+
+        with tab_model:
+            st.markdown("### Train a prediction model")
+            if len(usable_features) < 2:
+                st.info("At least two usable columns are required.")
+            else:
+                target = st.selectbox("What should the model predict?", usable_features, key="model_target")
+                task = st.selectbox("Prediction type", ["auto", "regression", "classification"], format_func=lambda x: {"auto":"Automatic detection","regression":"Predict a number (regression)","classification":"Predict a category (classification)"}[x])
+                if st.button("Train and evaluate model", type="primary"):
+                    try:
+                        result = train_predictor(df, target, task)
+                        st.success(f"Model evaluated on {result['test_rows']:,} held-out rows")
+                        st.metric("Evaluation", result["metric"])
+                        st.caption(f"Training rows: {result['train_rows']:,} · Test rows: {result['test_rows']:,} · Fixed random seed: 42")
+                        st.dataframe(result["preview"], use_container_width=True, hide_index=True)
+                        if not result["importance"].empty:
+                            st.markdown("#### Most influential input features")
+                            st.dataframe(result["importance"], use_container_width=True, hide_index=True)
+                        st.info("A hold-out score is a baseline, not proof of future performance. Check leakage, class balance and business context before using predictions.")
+                    except Exception as error:
+                        st.error(str(error))
+
+        with tab_cluster:
+            st.markdown("### Discover groups in your records")
+            if len(numeric) < 1:
+                st.info("Clustering requires numeric columns.")
+            else:
+                cluster_cols = st.multiselect("Numeric fields to use", numeric, default=numeric[:min(4, len(numeric))], key="cluster_cols")
+                cluster_count = st.slider("Number of groups", 2, 8, 3)
+                if st.button("Find segments"):
+                    try:
+                        segmented = cluster_records(df, cluster_cols, cluster_count)
+                        st.success(f"Created {segmented['Cluster'].nunique()} exploratory segments")
+                        st.dataframe(segmented.groupby("Cluster").mean(numeric_only=True).round(2), use_container_width=True)
+                        st.download_button("Download segmented data", segmented.to_csv(index=False).encode("utf-8"), "autoclean_segments.csv", "text/csv")
+                    except Exception as error:
+                        st.error(str(error))
+
+        with tab_anomaly:
+            st.markdown("### Flag unusual records")
+            if not numeric:
+                st.info("Anomaly detection requires numeric columns.")
+            else:
+                anomaly_cols = st.multiselect("Fields to inspect", numeric, default=numeric[:min(4, len(numeric))], key="anomaly_cols")
+                contamination = st.slider("Expected unusual-record share", 0.01, 0.20, 0.05, 0.01)
+                if st.button("Detect anomalies"):
+                    try:
+                        flagged = flag_anomalies(df, anomaly_cols, contamination)
+                        unusual = flagged[flagged["Anomaly"]]
+                        st.metric("Flagged records", f"{len(unusual):,}")
+                        st.dataframe(flagged.head(100), use_container_width=True, hide_index=True)
+                        st.download_button("Download anomaly review", flagged.to_csv(index=False).encode("utf-8"), "autoclean_anomalies.csv", "text/csv")
+                    except Exception as error:
+                        st.error(str(error))
+
+        with tab_stats:
+            st.markdown("### Descriptive statistics and significance tests")
+            if numeric:
+                stat_col = st.selectbox("Numeric field", numeric, key="stat_col")
+                group_options = ["No grouping"] + [c for c in df.columns if c != stat_col and df[c].nunique(dropna=True) <= 20]
+                group_col = st.selectbox("Compare groups (optional)", group_options, key="stat_group")
+                if st.button("Calculate statistics"):
+                    try:
+                        summary = statistical_tests(df, stat_col, None if group_col == "No grouping" else group_col)
+                        st.json(summary)
+                        if "p_value" in summary:
+                            st.caption("A p-value is not the probability that a hypothesis is true. Interpret it with sample size, assumptions and practical effect size.")
+                    except Exception as error:
+                        st.error(str(error))
+                st.divider()
+                st.markdown("### Simple trend projection")
+                periods = st.slider("Future periods", 1, 24, 6)
+                if st.button("Generate trend projection"):
+                    try:
+                        forecast = linear_forecast(df[stat_col], periods)
+                        st.dataframe(forecast, use_container_width=True, hide_index=True)
+                        fig = px.line(forecast, x="Period", y="Forecast", markers=True, title="Linear trend projection")
+                        st.plotly_chart(style_chart(fig), use_container_width=True)
+                        st.caption("This is a simple linear trend baseline, not a seasonal or causal forecast. Use time-ordered data and validate against a holdout period.")
+                    except Exception as error:
+                        st.error(str(error))
+            else:
+                st.info("Statistics and trend projection require a numeric column.")
 
 
     # ======================================================
