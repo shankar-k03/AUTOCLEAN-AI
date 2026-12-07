@@ -267,13 +267,17 @@ with st.sidebar:
     page = st.radio(
         "Navigation",
         [
-            "Overview",
-            "AI Analyst",
-            "Model Lab",
-            "Explore Charts",
-            "Insights",
+            "Dashboard",
+            "Data Workspace",
+            "AI Data Scientist",
+            "Predictive Model Lab",
+            "Forecasting Studio",
+            "Anomaly Detection",
+            "Statistical Analysis",
+            "Data Explorer",
             "Data Cleaning",
-            "Quality Report"
+            "Quality Reports",
+            "Insights"
         ]
     )
 
@@ -294,6 +298,22 @@ with st.sidebar:
     st.caption("Data Cleaning")
     st.caption("Quality Monitoring")
     st.caption("CSV / Excel Export")
+
+
+# Keep the redesigned navigation connected to the existing, tested feature pages.
+# These are entry points into existing workflows, not claims of separate engines.
+page_routes = {
+    "Dashboard": "Overview",
+    "Data Workspace": "Overview",
+    "AI Data Scientist": "AI Analyst",
+    "Predictive Model Lab": "Model Lab",
+    "Forecasting Studio": "Model Lab",
+    "Anomaly Detection": "Model Lab",
+    "Statistical Analysis": "Model Lab",
+    "Data Explorer": "Explore Charts",
+    "Quality Reports": "Quality Report",
+}
+active_page = page_routes.get(page, page)
 
 
 # ==========================================================
@@ -411,7 +431,7 @@ else:
     # 11. OVERVIEW PAGE
     # ======================================================
 
-    if page in ["Overview", "Data Workspace"]:
+    if active_page == "Overview":
 
         st.markdown("## 📊 Dataset Snapshot")
 
@@ -683,7 +703,7 @@ else:
     # 12. SMART DATA INSIGHTS (LOCAL — NO PAID AI API)
     # ======================================================
 
-    elif page == "Insights":
+    elif active_page == "Insights":
 
         st.markdown("## ✨ Smart Data Insights")
         st.caption("Automatic statistical discovery runs locally on your dataset — no paid AI key or external API required.")
@@ -776,7 +796,7 @@ else:
     # 13. NO-KEY DATA ANALYST
     # ======================================================
 
-    elif page == "AI Analyst":
+    elif active_page == "AI Analyst":
 
         from autoclean.local_analyst import answer_question, build_brief
 
@@ -830,7 +850,7 @@ else:
     # 14. LOCAL MACHINE LEARNING & STATISTICS
     # ======================================================
 
-    elif page == "Model Lab":
+    elif active_page == "Model Lab":
 
         from autoclean.model_lab import (
             train_predictor, cluster_records, flag_anomalies,
@@ -935,7 +955,7 @@ else:
     # 14. EXPLORE CHARTS PAGE
     # ======================================================
 
-    elif page == "Explore Charts":
+    elif active_page == "Explore Charts":
 
         st.markdown("## 🖱️ Interactive Data Explorer")
 
@@ -1159,7 +1179,7 @@ else:
     # 14. DATA CLEANING PAGE
     # ======================================================
 
-    elif page == "Data Cleaning":
+    elif active_page == "Data Cleaning":
 
         st.markdown("## 🧹 Data Cleaning Studio")
 
@@ -1376,7 +1396,7 @@ else:
     # 15. QUALITY REPORT PAGE
     # ======================================================
 
-    elif page == "Quality Report":
+    elif active_page == "Quality Report":
 
         st.markdown("## 🔍 Dataset Quality Report")
 
