@@ -4,7 +4,7 @@ import pytest
 
 from autoclean.model_lab import (
     train_predictor, cluster_records, flag_anomalies,
-    statistical_tests, linear_forecast
+    statistical_tests, linear_forecast, evaluate_forecast
 )
 
 

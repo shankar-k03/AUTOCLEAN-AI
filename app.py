@@ -305,12 +305,12 @@ with st.sidebar:
 # These are entry points into existing workflows, not claims of separate engines.
 page_routes = {
     "Dashboard": "Overview",
-    "Data Workspace": "Overview",
-    "AI Data Scientist": "AI Analyst",
-    "Predictive Model Lab": "Model Lab",
-    "Forecasting Studio": "Model Lab",
-    "Anomaly Detection": "Model Lab",
-    "Statistical Analysis": "Model Lab",
+    "Data Workspace": "Data Workspace",
+    "AI Data Scientist": "AI Data Scientist",
+    "Predictive Model Lab": "Predictive Model Lab",
+    "Forecasting Studio": "Forecasting Studio",
+    "Anomaly Detection": "Anomaly Detection",
+    "Statistical Analysis": "Statistical Analysis",
     "Data Explorer": "Explore Charts",
     "Quality Reports": "Quality Report",
 }
@@ -854,6 +854,204 @@ else:
         with st.expander("How does the no-key analyst work?"):
             st.write("The app computes answers directly from the uploaded dataset using Python and Pandas. It needs no API key, sends no dataset to an AI provider, and continues working without an internet connection after the app loads. It does not generate open-ended reasoning like ChatGPT; unsupported questions are identified rather than guessed.")
 
+
+    # ======================================================
+    # DEDICATED PREDICTIVE MODEL LAB
+    # ======================================================
+
+    elif active_page == "Predictive Model Lab":
+
+        from autoclean.model_lab import train_predictor
+
+        st.markdown("## Predictive Model Lab")
+        st.caption("Train a local baseline model and evaluate it on held-out data. No paid AI service or external upload is used.")
+        usable_features = [c for c in df.columns if df[c].nunique(dropna=True) > 1]
+        if len(usable_features) < 2:
+            st.info("At least two columns with more than one distinct value are required.")
+        else:
+            target = st.selectbox("Target to predict", usable_features, key="dedicated_model_target")
+            task = st.selectbox("Model type", ["auto", "regression", "classification"],
+                                format_func=lambda x: {"auto": "Automatic", "regression": "Regression", "classification": "Classification"}[x],
+                                key="dedicated_model_task")
+            st.write("The remaining columns are used as candidate features. Constant columns and rows without a target are excluded by the modelling pipeline.")
+            if st.button("Train and evaluate", type="primary", key="dedicated_train"):
+                try:
+                    result = train_predictor(df, target, task)
+                    m1, m2, m3 = st.columns(3)
+                    m1.metric("Evaluation", result["metric"])
+                    m2.metric("Training rows", f'{result["train_rows"]:,}')
+                    m3.metric("Test rows", f'{result["test_rows"]:,}')
+                    st.markdown("### Actual vs predicted")
+                    st.dataframe(result["preview"], use_container_width=True, hide_index=True)
+                    if not result["importance"].empty:
+                        st.markdown("### Most influential features")
+                        importance = result["importance"].sort_values("importance", ascending=True)
+                        fig = px.bar(importance, x="importance", y="feature", orientation="h",
+                                     title="Feature importance", color="importance",
+                                     color_continuous_scale=["#B9D0FF", "#004AC6"])
+                        st.plotly_chart(style_chart(fig, 420), use_container_width=True)
+                    st.caption("Model quality depends on data representativeness, leakage, class balance and validation design. A holdout score is not a guarantee of future performance.")
+                except Exception as error:
+                    st.error(f"Model training could not be completed: {error}")
+
+    # ======================================================
+    # DEDICATED FORECASTING STUDIO
+    # ======================================================
+
+    elif active_page == "Forecasting Studio":
+
+        from autoclean.model_lab import evaluate_forecast
+
+        st.markdown("## Forecasting Studio")
+        st.caption("Compare simple forecasting baselines using chronological holdout validation.")
+        if not numeric_columns:
+            st.info("Forecasting requires at least one numeric target column.")
+        else:
+            f1, f2, f3 = st.columns(3)
+            date_choice = f1.selectbox("Time column (optional)", ["Keep current row order"] + date_columns, key="forecast_time_column")
+            target_col = f2.selectbox("Numeric target", numeric_columns, key="forecast_target_column")
+            horizon = f3.slider("Forecast horizon", 1, 36, 6, key="forecast_horizon")
+            method_label = st.selectbox("Forecast method", ["Linear trend", "Moving average", "Seasonal naive"],
+                                        key="dedicated_forecast_method")
+            method = {"Linear trend": "linear", "Moving average": "moving_average", "Seasonal naive": "seasonal_naive"}[method_label]
+            season = st.number_input("Season length", min_value=2, max_value=52, value=4, key="dedicated_forecast_season")
+            if st.button("Run backtest and forecast", type="primary", key="dedicated_forecast_run"):
+                try:
+                    ordered = df.copy()
+                    time_label = None
+                    if date_choice != "Keep current row order":
+                        ordered[date_choice] = pd.to_datetime(ordered[date_choice], errors="coerce")
+                        ordered = ordered.dropna(subset=[date_choice]).sort_values(date_choice)
+                        time_label = date_choice
+                    values = pd.to_numeric(ordered[target_col], errors="coerce").replace([float("inf"), -float("inf")], pd.NA).dropna()
+                    result = evaluate_forecast(values, int(horizon), method, int(season))
+                    forecast = result["forecast"].copy()
+                    hist = values.reset_index(drop=True)
+                    hist_frame = pd.DataFrame({"Step": range(1, len(hist) + 1), "Value": hist.values, "Series": "Observed"})
+                    future_frame = pd.DataFrame({"Step": range(len(hist) + 1, len(hist) + len(forecast) + 1),
+                                                 "Value": forecast["Forecast"].values, "Series": "Forecast"})
+                    chart_data = pd.concat([hist_frame, future_frame], ignore_index=True)
+                    a, b, d = st.columns(3)
+                    a.metric("Holdout MAE", f'{result["mae"]:,.4g}')
+                    b.metric("Holdout RMSE", f'{result["rmse"]:,.4g}')
+                    d.metric("Validation observations", f'{result["holdout_rows"]:,}')
+                    fig = px.line(chart_data, x="Step", y="Value", color="Series", markers=True,
+                                  color_discrete_map={"Observed": "#004AC6", "Forecast": "#14B8A6"})
+                    st.plotly_chart(style_chart(fig, 420), use_container_width=True)
+                    st.markdown("### Forecast values")
+                    st.dataframe(forecast, use_container_width=True, hide_index=True)
+                    st.download_button("Download forecast CSV", forecast.to_csv(index=False).encode("utf-8"),
+                                       "autoclean_forecast.csv", "text/csv")
+                    st.caption("Validation uses the final chronological portion as a holdout. Forecasts are baseline projections, not guaranteed outcomes. Seasonal naive repeats the latest cycle; it does not automatically discover seasonality.")
+                except Exception as error:
+                    st.error(f"Forecast could not be generated: {error}")
+
+    # ======================================================
+    # DEDICATED ANOMALY DETECTION
+    # ======================================================
+
+    elif active_page == "Anomaly Detection":
+
+        from autoclean.model_lab import flag_anomalies
+
+        st.markdown("## Anomaly Detection")
+        st.caption("Isolation Forest identifies records that differ from the selected numeric patterns. Flags are review candidates, not proof of errors.")
+        if not numeric_columns:
+            st.info("No numeric columns are available for anomaly detection.")
+        else:
+            chosen = st.multiselect("Numeric fields to inspect", numeric_columns,
+                                    default=numeric_columns[:min(4, len(numeric_columns))],
+                                    key="dedicated_anomaly_fields")
+            contamination = st.slider("Expected anomaly share", 0.01, 0.20, 0.05, 0.01, key="dedicated_anomaly_share")
+            if st.button("Detect unusual records", type="primary", key="dedicated_anomaly_run"):
+                try:
+                    flagged = flag_anomalies(df, chosen, contamination)
+                    unusual = flagged[flagged["Anomaly"]].copy()
+                    normal_count = len(flagged) - len(unusual)
+                    a, b, d = st.columns(3)
+                    a.metric("Records reviewed", f"{len(flagged):,}")
+                    b.metric("Potential anomalies", f"{len(unusual):,}")
+                    d.metric("Share flagged", f"{len(unusual) / max(len(flagged), 1) * 100:.1f}%")
+                    st.markdown("### Highest anomaly scores")
+                    st.dataframe(flagged.head(100), use_container_width=True, hide_index=True)
+                    st.download_button("Download flagged records", unusual.to_csv(index=False).encode("utf-8"),
+                                       "autoclean_flagged_records.csv", "text/csv")
+                    st.caption(f"{normal_count:,} records were not flagged. The expected anomaly share is a model setting, not a verified error rate.")
+                except Exception as error:
+                    st.error(f"Anomaly detection could not be completed: {error}")
+
+    # ======================================================
+    # DEDICATED STATISTICAL ANALYSIS
+    # ======================================================
+
+    elif active_page == "Statistical Analysis":
+
+        from autoclean.model_lab import statistical_tests
+
+        st.markdown("## Statistical Analysis")
+        st.caption("Descriptive summaries, correlations and optional group comparisons.")
+        if not numeric_columns:
+            st.info("Statistical analysis requires numeric columns.")
+        else:
+            stat_target = st.selectbox("Numeric variable", numeric_columns, key="dedicated_stats_target")
+            group_options = ["No grouping"] + [c for c in df.columns if c != stat_target and 1 < df[c].nunique(dropna=True) <= 20]
+            group_by = st.selectbox("Group comparison", group_options, key="dedicated_stats_group")
+            st.markdown("### Descriptive profile")
+            profile = df[stat_target].describe().to_frame("Value")
+            p1, p2, p3 = st.columns(3)
+            clean_values = pd.to_numeric(df[stat_target], errors="coerce").dropna()
+            p1.metric("Valid observations", f"{len(clean_values):,}")
+            p2.metric("Mean", f"{clean_values.mean():,.4g}" if len(clean_values) else "—")
+            p3.metric("Median", f"{clean_values.median():,.4g}" if len(clean_values) else "—")
+            st.dataframe(profile, use_container_width=True)
+            if st.button("Run statistical test", type="primary", key="dedicated_stats_run"):
+                try:
+                    result = statistical_tests(df, stat_target, None if group_by == "No grouping" else group_by)
+                    st.json(result)
+                    if "p_value" in result:
+                        st.info("A p-value is not the probability that a hypothesis is true. Interpret it with assumptions, sample size and effect size.")
+                except Exception as error:
+                    st.error(f"Statistical test could not be completed: {error}")
+            if len(numeric_columns) >= 2:
+                st.markdown("### Correlation matrix")
+                corr = df[numeric_columns].corr(numeric_only=True)
+                st.plotly_chart(style_chart(px.imshow(corr, text_auto=".2f", zmin=-1, zmax=1,
+                                                      color_continuous_scale="RdBu", aspect="auto"), 440),
+                                use_container_width=True)
+                st.caption("Pearson correlation measures linear association; correlation does not establish causation.")
+
+    # ======================================================
+    # DEDICATED LOCAL AI DATA SCIENTIST
+    # ======================================================
+
+    elif active_page == "AI Data Scientist":
+
+        from autoclean.local_analyst import answer_question, build_brief
+
+        st.markdown("## AI Data Scientist")
+        st.caption("Local-first dataset analyst. Results are calculated with Python and Pandas; no paid AI API key is required.")
+        with st.container(border=True):
+            st.markdown("### Dataset briefing")
+            for item in build_brief(df):
+                st.write("• " + item)
+        prompts = [
+            "Summarize this dataset",
+            "Find missing values",
+            "Show unusual values and outliers",
+            "Find strongest correlations",
+            "What should I clean first?",
+            "Show numerical statistics"
+        ]
+        selected_prompt = st.selectbox("Quick analysis", ["Write a question…"] + prompts, key="scientist_quick_prompt")
+        question = st.text_area("Ask about your dataset", value="" if selected_prompt == "Write a question…" else selected_prompt,
+                                placeholder="Example: Which columns have the most missing values?", key="scientist_question")
+        if st.button("Analyze dataset", type="primary", key="scientist_analyze") and question.strip():
+            st.session_state["local_analyst_answer"] = answer_question(df, question)
+            st.session_state["local_analyst_signature"] = st.session_state.get("autoclean_dataset_signature")
+        if st.session_state.get("local_analyst_answer") and st.session_state.get("local_analyst_signature") == st.session_state.get("autoclean_dataset_signature"):
+            st.markdown("### Analysis")
+            st.markdown(st.session_state["local_analyst_answer"])
+        st.caption("This analyst supports defined data questions. It does not invent explanations or provide unrestricted ChatGPT-style reasoning.")
 
     # ======================================================
     # 14. LOCAL MACHINE LEARNING & STATISTICS
