@@ -5,7 +5,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 from streamlit_plotly_events import plotly_events
 import io
-import time
 from autoclean.reporting import build_excel_report, build_pdf_report
 
 # ==========================================================
@@ -1186,7 +1185,7 @@ else:
         )
 
         fill_missing = st.checkbox(
-            "Fill missing values with Unknown",
+            "Fill missing values using safe defaults (median for numbers, mode for text)",
             value=False
         )
 
@@ -1199,7 +1198,6 @@ else:
             if remove_duplicates:
 
                 progress.progress(20, text="Removing duplicates...")
-                time.sleep(0.25)
                 clean_df = clean_df.drop_duplicates()
 
             if trim_spaces:
@@ -1227,10 +1225,9 @@ else:
                 progress.progress(85, text="Filling missing values...")
                 time.sleep(0.25)
 
-                clean_df = clean_df.fillna("Unknown")
+                for col in clean_df.columns:\n                    if clean_df[col].isna().any():\n                        if pd.api.types.is_numeric_dtype(clean_df[col]):\n                            median_value = clean_df[col].median()\n                            if pd.notna(median_value):\n                                clean_df[col] = clean_df[col].fillna(median_value)\n                        else:\n                            modes = clean_df[col].mode(dropna=True)\n                            fill_value = modes.iloc[0] if not modes.empty else "Unknown"\n                            clean_df[col] = clean_df[col].fillna(fill_value)
 
             progress.progress(100, text="Cleaning completed!")
-            time.sleep(0.3)
             progress.empty()
 
             st.session_state["autoclean_result"] = clean_df
