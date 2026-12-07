@@ -830,7 +830,7 @@ else:
 
         from autoclean.model_lab import (
             train_predictor, cluster_records, flag_anomalies,
-            statistical_tests, linear_forecast
+            statistical_tests, linear_forecast, evaluate_forecast
         )
 
         st.markdown("## 🧠 Model Lab")
@@ -912,15 +912,24 @@ else:
                     except Exception as error:
                         st.error(str(error))
                 st.divider()
-                st.markdown("### Simple trend projection")
+                st.markdown("### Forecasting & backtest")
+                st.caption("Forecast assumes the selected column is already in chronological order. Compare methods using a held-out tail of the series.")
+                forecast_method_label = st.selectbox("Forecast method", ["Linear trend", "Moving average", "Seasonal naive"], key="forecast_method")
+                forecast_method = {"Linear trend": "linear", "Moving average": "moving_average", "Seasonal naive": "seasonal_naive"}[forecast_method_label]
+                season_length = st.number_input("Season length (for seasonal naive)", min_value=2, max_value=52, value=4, key="forecast_season")
                 periods = st.slider("Future periods", 1, 24, 6)
-                if st.button("Generate trend projection"):
+                if st.button("Generate and validate forecast"):
                     try:
-                        forecast = linear_forecast(df[stat_col], periods)
+                        result = evaluate_forecast(df[stat_col], periods, forecast_method, int(season_length))
+                        forecast = result["forecast"]
+                        metric_a, metric_b, metric_c = st.columns(3)
+                        metric_a.metric("Holdout MAE", f"{result['mae']:.3f}")
+                        metric_b.metric("Holdout RMSE", f"{result['rmse']:.3f}")
+                        metric_c.metric("Validation rows", f"{result['holdout_rows']:,}")
                         st.dataframe(forecast, use_container_width=True, hide_index=True)
-                        fig = px.line(forecast, x="Period", y="Forecast", markers=True, title="Linear trend projection")
+                        fig = px.line(forecast, x="Period", y="Forecast", markers=True, title=f"{forecast_method_label} forecast")
                         st.plotly_chart(style_chart(fig), use_container_width=True)
-                        st.caption("This is a simple linear trend baseline, not a seasonal or causal forecast. Use time-ordered data and validate against a holdout period.")
+                        st.caption("Holdout errors measure historical fit, not guaranteed future accuracy. Seasonal naive repeats the most recent cycle; it does not detect seasonality automatically.")
                     except Exception as error:
                         st.error(str(error))
             else:
