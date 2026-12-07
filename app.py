@@ -5,6 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from streamlit_plotly_events import plotly_events
 import io
+import hashlib
 from autoclean.reporting import build_excel_report, build_pdf_report
 
 # ==========================================================
@@ -366,7 +367,7 @@ else:
         st.stop()
 
     # Keep cleaning results tied to the exact uploaded dataset.
-    dataset_signature = f"{uploaded_file.name}:{uploaded_file.size}"
+    dataset_signature = hashlib.sha256(uploaded_file.getvalue()).hexdigest()
     if st.session_state.get("autoclean_dataset_signature") != dataset_signature:
         st.session_state.pop("autoclean_result", None)
         st.session_state.pop("autoclean_original", None)
