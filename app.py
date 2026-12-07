@@ -305,7 +305,7 @@ with st.sidebar:
 # These are entry points into existing workflows, not claims of separate engines.
 page_routes = {
     "Dashboard": "Overview",
-    "Data Workspace": "Data Workspace",
+    "Data Workspace": "Overview",
     "AI Data Scientist": "AI Data Scientist",
     "Predictive Model Lab": "Predictive Model Lab",
     "Forecasting Studio": "Forecasting Studio",
