@@ -14,7 +14,11 @@ AutoClean AI helps you inspect messy datasets, understand data quality, explore 
 - **Quality reporting:** column types, completeness, unique counts and numerical statistics.
 - **Exports:** cleaned CSV/Excel, professional PDF quality reports and multi-sheet Excel analysis workbooks.
 - **Local AI Analyst:** deterministic answers for common data questions, without API keys or data upload.
-- **Model Lab:** predictive classification/regression, clustering, anomaly detection, statistical tests and forecast baselines with holdout error metrics.
+- **Predictive Model Lab:** local regression/classification with holdout evaluation, prediction preview and feature importance.
+- **Forecasting Studio:** chronological holdout evaluation for linear trend, moving-average and seasonal-naive forecasts.
+- **Anomaly Detection:** Isolation Forest review with downloadable flagged records.
+- **Statistical Analysis:** descriptive profiles, Welch t-test / ANOVA group comparisons and correlations.
+- **AI Data Scientist:** local deterministic dataset briefing and guided analysis questions.
 
 ## Run locally
 
