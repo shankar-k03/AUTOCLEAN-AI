@@ -12,7 +12,9 @@ AutoClean AI helps you inspect messy datasets, understand data quality, explore 
 - **Smart insights:** local statistical highlights, IQR outlier review, correlation heatmaps and column profiles.
 - **Data cleaning:** duplicate removal, whitespace trimming, empty-row removal and optional missing-value filling.
 - **Quality reporting:** column types, completeness, unique counts and numerical statistics.
-- **Exports:** cleaned CSV and Excel files, plus downloadable column profiles.
+- **Exports:** cleaned CSV/Excel, professional PDF quality reports and multi-sheet Excel analysis workbooks.
+- **Local AI Analyst:** deterministic answers for common data questions, without API keys or data upload.
+- **Model Lab:** predictive classification/regression, clustering, anomaly detection, statistical tests and forecast baselines with holdout error metrics.
 
 ## Run locally
 

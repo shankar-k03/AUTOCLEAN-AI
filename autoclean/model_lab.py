@@ -150,3 +150,31 @@ def linear_forecast(values: pd.Series, periods: int = 6) -> pd.DataFrame:
     slope, intercept = np.polyfit(x, series.to_numpy(dtype=float), 1)
     future_x = np.arange(len(series), len(series) + periods, dtype=float)
     return pd.DataFrame({"Period": np.arange(1, periods + 1), "Forecast": intercept + slope * future_x})
+
+
+def evaluate_forecast(values: pd.Series, periods: int = 6, method: str = "linear", seasonal_periods: int = 4) -> dict:
+    """Forecast a numeric sequence and report a simple chronological holdout check."""
+    series = pd.to_numeric(values, errors="coerce").replace([np.inf, -np.inf], np.nan).dropna().reset_index(drop=True)
+    if len(series) < 10:
+        raise ValueError("At least 10 valid ordered observations are required for forecast validation.")
+    periods = max(1, min(int(periods), 36))
+    holdout_size = max(2, min(int(round(len(series) * 0.2)), len(series) // 3))
+    train = series.iloc[:-holdout_size].to_numpy(dtype=float)
+    actual = series.iloc[-holdout_size:].to_numpy(dtype=float)
+    def predict(history: np.ndarray, steps: int, mode: str) -> np.ndarray:
+        if mode == "linear":
+            x = np.arange(len(history), dtype=float)
+            slope, intercept = np.polyfit(x, history, 1)
+            return intercept + slope * np.arange(len(history), len(history) + steps, dtype=float)
+        if mode == "moving_average":
+            return np.repeat(float(np.mean(history[-min(5, len(history)): ])), steps)
+        if mode == "seasonal_naive":
+            season = max(2, min(int(seasonal_periods), len(history)))
+            return np.resize(history[-season:], steps)
+        raise ValueError("Choose linear, moving_average or seasonal_naive.")
+    validation = predict(train, holdout_size, method)
+    mae = float(np.mean(np.abs(actual - validation)))
+    rmse = float(np.sqrt(np.mean((actual - validation) ** 2)))
+    future = predict(series.to_numpy(dtype=float), periods, method)
+    return {"forecast": pd.DataFrame({"Period": np.arange(1, periods + 1), "Forecast": future}),
+            "mae": mae, "rmse": rmse, "holdout_rows": holdout_size, "method": method}

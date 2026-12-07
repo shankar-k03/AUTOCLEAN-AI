@@ -5,7 +5,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 from streamlit_plotly_events import plotly_events
 import io
-import time
+import hashlib
+from autoclean.reporting import build_excel_report, build_pdf_report
 
 # ==========================================================
 # 1. PAGE SETTINGS
@@ -376,17 +377,25 @@ else:
     try:
 
         if uploaded_file.name.lower().endswith(".csv"):
-
-            df = pd.read_csv(uploaded_file)
-
+            try:
+                df = pd.read_csv(uploaded_file, encoding="utf-8-sig")
+            except UnicodeDecodeError:
+                uploaded_file.seek(0)
+                df = pd.read_csv(uploaded_file, encoding="cp1252")
         else:
-
             df = pd.read_excel(uploaded_file)
 
     except Exception as error:
 
         st.error(f"File reading error: {error}")
         st.stop()
+
+    # Keep cleaning results tied to the exact uploaded dataset.
+    dataset_signature = hashlib.sha256(uploaded_file.getvalue()).hexdigest()
+    if st.session_state.get("autoclean_dataset_signature") != dataset_signature:
+        st.session_state.pop("autoclean_result", None)
+        st.session_state.pop("autoclean_original", None)
+        st.session_state["autoclean_dataset_signature"] = dataset_signature
 
     if df.empty:
 
@@ -854,7 +863,7 @@ else:
 
         from autoclean.model_lab import (
             train_predictor, cluster_records, flag_anomalies,
-            statistical_tests, linear_forecast
+            statistical_tests, linear_forecast, evaluate_forecast
         )
 
         st.markdown("## 🧠 Model Lab")
@@ -936,15 +945,24 @@ else:
                     except Exception as error:
                         st.error(str(error))
                 st.divider()
-                st.markdown("### Simple trend projection")
+                st.markdown("### Forecasting & backtest")
+                st.caption("Forecast assumes the selected column is already in chronological order. Compare methods using a held-out tail of the series.")
+                forecast_method_label = st.selectbox("Forecast method", ["Linear trend", "Moving average", "Seasonal naive"], key="forecast_method")
+                forecast_method = {"Linear trend": "linear", "Moving average": "moving_average", "Seasonal naive": "seasonal_naive"}[forecast_method_label]
+                season_length = st.number_input("Season length (for seasonal naive)", min_value=2, max_value=52, value=4, key="forecast_season")
                 periods = st.slider("Future periods", 1, 24, 6)
-                if st.button("Generate trend projection"):
+                if st.button("Generate and validate forecast"):
                     try:
-                        forecast = linear_forecast(df[stat_col], periods)
+                        result = evaluate_forecast(df[stat_col], periods, forecast_method, int(season_length))
+                        forecast = result["forecast"]
+                        metric_a, metric_b, metric_c = st.columns(3)
+                        metric_a.metric("Holdout MAE", f"{result['mae']:.3f}")
+                        metric_b.metric("Holdout RMSE", f"{result['rmse']:.3f}")
+                        metric_c.metric("Validation rows", f"{result['holdout_rows']:,}")
                         st.dataframe(forecast, use_container_width=True, hide_index=True)
-                        fig = px.line(forecast, x="Period", y="Forecast", markers=True, title="Linear trend projection")
+                        fig = px.line(forecast, x="Period", y="Forecast", markers=True, title=f"{forecast_method_label} forecast")
                         st.plotly_chart(style_chart(fig), use_container_width=True)
-                        st.caption("This is a simple linear trend baseline, not a seasonal or causal forecast. Use time-ordered data and validate against a holdout period.")
+                        st.caption("Holdout errors measure historical fit, not guaranteed future accuracy. Seasonal naive repeats the most recent cycle; it does not detect seasonality automatically.")
                     except Exception as error:
                         st.error(str(error))
             else:
@@ -1209,7 +1227,7 @@ else:
         )
 
         fill_missing = st.checkbox(
-            "Fill missing values with Unknown",
+            "Fill missing values using safe defaults (median for numbers, mode for text)",
             value=False
         )
 
@@ -1222,13 +1240,11 @@ else:
             if remove_duplicates:
 
                 progress.progress(20, text="Removing duplicates...")
-                time.sleep(0.25)
                 clean_df = clean_df.drop_duplicates()
 
             if trim_spaces:
 
                 progress.progress(45, text="Trimming extra spaces...")
-                time.sleep(0.25)
 
                 text_columns = clean_df.select_dtypes(
                     include=["object", "string"]
@@ -1250,10 +1266,18 @@ else:
                 progress.progress(85, text="Filling missing values...")
                 time.sleep(0.25)
 
-                clean_df = clean_df.fillna("Unknown")
+                for col in clean_df.columns:
+                    if clean_df[col].isna().any():
+                        if pd.api.types.is_numeric_dtype(clean_df[col]):
+                            median_value = clean_df[col].median()
+                            if pd.notna(median_value):
+                                clean_df[col] = clean_df[col].fillna(median_value)
+                        else:
+                            modes = clean_df[col].mode(dropna=True)
+                            fill_value = modes.iloc[0] if not modes.empty else "Unknown"
+                            clean_df[col] = clean_df[col].fillna(fill_value)
 
             progress.progress(100, text="Cleaning completed!")
-            time.sleep(0.3)
             progress.empty()
 
             st.session_state["autoclean_result"] = clean_df
@@ -1429,6 +1453,14 @@ else:
         st.divider()
 
         # Missing values chart
+
+        st.markdown("### 📄 Export a professional report")
+        report_col1, report_col2 = st.columns(2)
+        safe_name = uploaded_file.name.rsplit(".", 1)[0]
+        with report_col1:
+            st.download_button("Download PDF report", build_pdf_report(df, uploaded_file.name), f"{safe_name}_quality_report.pdf", "application/pdf", use_container_width=True)
+        with report_col2:
+            st.download_button("Download Excel analysis workbook", build_excel_report(df, uploaded_file.name), f"{safe_name}_analysis_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
 
         st.markdown("### Missing Values by Column")
 

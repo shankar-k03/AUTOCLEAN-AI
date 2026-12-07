@@ -63,3 +63,17 @@ def test_linear_forecast_returns_requested_periods():
 def test_model_rejects_unknown_target():
     with pytest.raises(ValueError):
         train_predictor(frame(), "missing", "regression")
+
+
+def test_forecast_methods_return_holdout_metrics():
+    values = pd.Series(np.linspace(10, 30, 40) + np.sin(np.arange(40)))
+    for method in ("linear", "moving_average", "seasonal_naive"):
+        result = evaluate_forecast(values, periods=4, method=method, seasonal_periods=4)
+        assert len(result["forecast"]) == 4
+        assert result["mae"] >= 0 and result["rmse"] >= 0
+        assert result["holdout_rows"] >= 2
+
+
+def test_forecast_requires_enough_ordered_observations():
+    with pytest.raises(ValueError):
+        evaluate_forecast(pd.Series([1, 2, 3]), method="linear")
